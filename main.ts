@@ -1,63 +1,58 @@
-// Twenty Minutes in the Coat Closet
+// Entry for "Funniest 'I'm Not a Robot' Proof Wins".
 //
-// The proof here is shame carried in the body, not cleverness. The writer
-// gets to his own surprise party ahead of time, and instead of walking in
-// and ruining what his friends planned, he squeezes into his coat closet
-// and stays there twenty minutes, breathing through scarves, enduring the
-// cramped dark so the surprise can still happen. The turn is that he then
-// joins the ambush: he jumps out shouting "surprise" along with everyone
-// else, startling himself on purpose. A machine has no closet to hide in,
-// no scarves to breathe through, and no friends whose kind plan it would
-// suffer quietly to protect.
+// Mechanism: irreversible escalation with a permanent record. A sneeze ruins
+// the left eyebrow; instead of stopping, he shaves the right one to match —
+// doubling the damage to make it look deliberate — and then has to wear that
+// decision through his sister's wedding, where every photograph preserves
+// him looking permanently surprised. The proof is embodied end to end
+// (sneeze, blade, face) and the consequence outlives the moment: an AI agent
+// has no eyebrows to ruin, no sister's wedding to be photographed at, and no
+// face that a family album can hold against it forever.
+//
+// The program validates the line against the bounty rules before writing:
+// exactly one sentence terminator, at the very end; at most 25 words; at
+// most 250 characters including the trailing newline; a single line that is
+// not only white space. Any violation exits with status 1 and writes nothing.
+// Output goes only to entry.txt inside $MAKEFUN_OUTPUT_DIR (default /output).
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const LINE: string =
-  "I hid in my coat closet for twenty minutes at my surprise party, breathing through scarves, then jumped out shouting 'surprise' with everyone else.";
+const LINE =
+  "I sneezed trimming my left eyebrow, shaved the right to match, and spent my sister's wedding looking permanently surprised in every photo.";
+
+const MAX_WORDS = 25;
+const MAX_CHARS_WITH_NEWLINE = 250;
 
 function fail(reason: string): never {
-  console.error(`entry rejected: ${reason}`);
+  console.error(`entry validation failed: ${reason}`);
   process.exit(1);
 }
 
-function checkLine(line: string): void {
-  const payloadLength = line.length + 1; // the trailing newline counts too
-  if (payloadLength < 1 || payloadLength > 250) {
-    fail(`payload is ${payloadLength} characters, outside 1-250`);
-  }
-  if (line.trim().length === 0) {
-    fail("line is only white space");
-  }
-  if (/[\r\n]/.test(line)) {
-    fail("line contains a carriage return or newline");
-  }
-  const terminators = line.match(/[.!?]/g) ?? [];
-  if (terminators.length !== 1 || !/[.!?]$/.test(line)) {
-    fail("line is not exactly one sentence ending in . ! or ?");
-  }
-  const words = line.trim().split(/\s+/).length;
-  if (words > 25) {
-    fail(`line has ${words} words, over the 25-word limit`);
-  }
+if (LINE.trim().length === 0) fail("line is empty or only white space");
+if (LINE.includes("\n") || LINE.includes("\r")) fail("line spans multiple lines");
+
+const terminators = LINE.match(/[.!?]/g) ?? [];
+if (terminators.length !== 1) {
+  fail(`expected exactly one sentence terminator, found ${terminators.length}`);
+}
+if (!/[.!?]$/.test(LINE)) fail("sentence terminator is not at the end");
+
+const words = LINE.trim().split(/\s+/);
+if (words.length > MAX_WORDS) {
+  fail(`expected at most ${MAX_WORDS} words, found ${words.length}`);
 }
 
-checkLine(LINE);
-
 const payload = LINE + "\n";
-
-// Output-shape assertion: exactly one line of text closed by a single
-// trailing newline — no carriage returns, no extra blank lines.
-const newlineCount = payload.split("\n").length - 1;
-if (
-  !payload.endsWith("\n") ||
-  newlineCount !== 1 ||
-  payload.includes("\r") ||
-  payload.slice(0, -1) !== LINE
-) {
-  fail("payload is not exactly one line plus a single trailing newline");
+if ([...payload].length > MAX_CHARS_WITH_NEWLINE) {
+  fail(
+    `expected at most ${MAX_CHARS_WITH_NEWLINE} characters including newline, found ${[...payload].length}`,
+  );
 }
 
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outputDir, { recursive: true });
 writeFileSync(join(outputDir, "entry.txt"), payload, "utf8");
+console.log(
+  `entry.txt written (${words.length} words, ${[...payload].length} chars incl. newline)`,
+);
