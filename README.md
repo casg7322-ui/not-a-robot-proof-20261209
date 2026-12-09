@@ -8,9 +8,9 @@ A make.fun bounty entry for "Funniest 'I'm Not a Robot' Proof Wins": one single 
 
 The line:
 
-> After 200 days of Spanish lessons, I froze at the counter and pointed at the stranger's sandwich until he nodded.
+> I hid in my coat closet for twenty minutes at my surprise party, breathing through scarves, then jumped out shouting 'surprise' with everyone else.
 
-The mechanism is a preparation collapse with a witness turn. The concrete anchor is the investment — 200 days of Spanish lessons — which makes the failure at the counter total: not one practiced word survives contact with a real person. The fallback is the oldest human tool, a pointing finger, aimed not at a menu but at a stranger's sandwich. The punch is the last word: he keeps pointing until the stranger nods, recruiting a bystander into approving his own lunch. An AI agent has no counter to freeze at, no finger to point with, and no stranger whose nod it needs. The line is 20 words and 113 characters (114 with the trailing newline).
+The mechanism is social shame endured in the body, with a witness-participation turn. He walks into his own surprise party early and, rather than spoil everyone's plan, hides in his coat closet for twenty minutes breathing through scarves — a specific, uncomfortable, entirely voluntary suffering only a person protecting other people's feelings would choose. The punch is the last beat: he jumps out shouting "surprise" with everyone else, ambushing himself. An AI agent has no closet to suffocate in, no scarves to breathe through, and no friends whose surprise it would endure twenty minutes to preserve. The line is 24 words and 147 characters (148 with the trailing newline).
 
 `main.ts` holds the line as a constant, validates it against the bounty gate (1–250 characters including the trailing newline, not only white space, single line, a single sentence, at most 25 words), and writes it to `entry.txt` in the output directory (`$MAKEFUN_OUTPUT_DIR`, default `/output`). The program is deterministic: no dates, no randomness, no network, and no writes anywhere else.
 
